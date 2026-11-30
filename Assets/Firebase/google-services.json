@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "909425643425",
+    "firebase_url": "https://itd-exd-asg-1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "itd-exd-asg-1",
+    "storage_bucket": "itd-exd-asg-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:909425643425:android:95abfc99360041bafd05e0",
+        "android_client_info": {
+          "package_name": "com.homeworkfishers"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAj28N1MxD_FAA424hpx2xKbrPp9Qn-qGw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
