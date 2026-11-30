@@ -8,6 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 4755b35b590504809a7525fd2109c2e2
+  - enabled: 1
+    path: Assets/Scenes/Home.unity
+    guid: aa862f1767201b24aa6d540062c017ec
+  - enabled: 1
+    path: Assets/Scenes/Shop.unity
+    guid: 9747db6bfdbc8d84d8eb9ba79c367f1a
+  - enabled: 1
+    path: Assets/Scenes/Collection.unity
+    guid: dda47faf3e03f444f84734ed6c65807e
+  - enabled: 1
+    path: Assets/Scenes/Login.unity
+    guid: 9ba865d665942d7499d91922ae253007
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 0465d33c6aee55f44b0237db8b0e0259, type: 2}
