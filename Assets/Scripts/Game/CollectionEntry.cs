@@ -33,6 +33,8 @@ public class CollectionEntry : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private string notFoundLabel = "Not Found";
+    [Tooltip("Shown for species marked comingSoon in the database.")]
+    [SerializeField] private string comingSoonLabel = "Coming Soon";
     [Tooltip("Applied to the picture of fish you haven't caught, only if there is no _locked picture.")]
     [SerializeField] private Color notFoundTint = new Color(0.12f, 0.12f, 0.12f, 1f);
 
@@ -54,13 +56,31 @@ public class CollectionEntry : MonoBehaviour
         bool caught = record != null && record.timesCaught > 0;
 
         if (nameText != null)
-            nameText.text = caught ? species.name : notFoundLabel;
+        {
+            if (species.comingSoon) nameText.text = comingSoonLabel;
+            else nameText.text = caught ? species.name : notFoundLabel;
+        }
 
         if (icon != null)
         {
+            icon.enabled = true;
             var sprite = FishIcons.Get(species.id, caught, out bool usedLockedArt);
             if (sprite != null) icon.sprite = sprite;
             icon.color = (caught || usedLockedArt) ? Color.white : notFoundTint;
         }
+    }
+
+    // Used to pad a page up to slotsPerPage so the grid always shows a tidy 3 x 3.
+    public void SetEmpty()
+    {
+        species = null;
+        record = null;
+        onClicked = null;
+
+        if (nameText != null) nameText.text = "";
+        if (icon != null) icon.enabled = false;
+
+        var button = GetComponent<Button>();
+        if (button != null) button.interactable = false;
     }
 }

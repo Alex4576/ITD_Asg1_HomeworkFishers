@@ -14,7 +14,7 @@ public class FirebaseManager : MonoBehaviour
 
     [Header("Copy this from the Realtime Database page in the Firebase console")]
     [SerializeField] private string databaseUrl =
-        "https://YOUR-PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app";
+        "https://itd-exd-asz-1-default-rtdb.asia-southeast1.firebasedatabase.app";
 
     private const int WelcomeBaits = 10;
 
@@ -313,6 +313,10 @@ public class FirebaseManager : MonoBehaviour
         {
             var species = await GetSpecies(speciesId);
             if (species == null) return (false, "That fish doesn't exist.", null);
+
+            // Not released yet: block the catch even if an AR card points at this species.
+            if (species.comingSoon)
+                return (false, "This fish isn't in the water yet. Coming soon!", null);
 
             var wallet = await GetWallet();
             if (wallet.baits < species.baitCost)

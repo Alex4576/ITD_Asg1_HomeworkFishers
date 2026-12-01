@@ -57,6 +57,7 @@ public class CollectionUI : MonoBehaviour
 
         if (FirebaseManager.Instance == null)
         {
+            Debug.LogWarning("[CollectionUI] FirebaseManager.Instance is null. Start the game from the Login scene.");
             SetStatus("Setup error: start the game from the Login scene.");
             return;
         }
@@ -69,6 +70,7 @@ public class CollectionUI : MonoBehaviour
             await FirebaseManager.Instance.EnsureReady();
             if (!FirebaseManager.Instance.IsLoggedIn)
             {
+                Debug.LogWarning("[CollectionUI] Nobody is logged in.");
                 SetStatus("Please log in to see your collection.");
                 return;
             }
@@ -78,6 +80,7 @@ public class CollectionUI : MonoBehaviour
             records = await FirebaseManager.Instance.GetRecords();
             myFish = await FirebaseManager.Instance.GetMyFish();
             FillMissingRecords();
+            Debug.Log($"[CollectionUI] Loaded {species.Count} species, {records.Count} records, {myFish.Count} fish.");
 
             page = Mathf.Clamp(page, 0, PageCount - 1);
             ShowPage();
@@ -123,6 +126,13 @@ public class CollectionUI : MonoBehaviour
 
     private void ShowPage()
     {
+        if (gridParent == null || entryPrefab == null)
+        {
+            Debug.LogError("[CollectionUI] Grid Parent or Entry Prefab is not assigned.");
+            SetStatus("Setup error: assign Grid Parent and Entry Prefab.");
+            return;
+        }
+
         // Deactivate first so the layout updates straight away; Destroy only happens at the end of the frame.
         foreach (Transform child in gridParent)
         {
@@ -141,13 +151,31 @@ public class CollectionUI : MonoBehaviour
             entry.Set(s, record, OnEntryClicked);
         }
 
+        // Pad the page with empty slots so the last page still fills the 3 x 3 grid.
+        int slotEnd = start + slotsPerPage;
+        for (int i = end; i < slotEnd; i++)
+        {
+            var entry = Instantiate(entryPrefab, gridParent);
+            entry.SetEmpty();
+        }
+
         if (backButton != null) backButton.interactable = page > 0;
         if (nextButton != null) nextButton.interactable = page < PageCount - 1;
         if (pageText != null) pageText.text = $"{page + 1} / {PageCount}";
+
+        Debug.Log($"[CollectionUI] Showing page {page + 1}/{PageCount} with {end - start} fish and {slotEnd - end} empty slots.");
     }
 
     private void OnEntryClicked(FishSpecies s, SpeciesRecord record)
     {
+        if (s == null) return;
+
+        if (s.comingSoon)
+        {
+            SetStatus("Coming soon - this fish isn't in the water yet.");
+            return;
+        }
+
         bool caught = record != null && record.timesCaught > 0;
         if (!caught)
         {

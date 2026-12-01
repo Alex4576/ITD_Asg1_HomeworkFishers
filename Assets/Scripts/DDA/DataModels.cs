@@ -35,6 +35,7 @@ public class FishSpecies
     public List<string> skinIds;
     public string modelName;
     public string description;
+    public bool comingSoon;             // true = visible in the collection but not catchable yet
 }
 
 [Serializable]
