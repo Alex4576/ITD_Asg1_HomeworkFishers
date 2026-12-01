@@ -1,41 +1,50 @@
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Drives the login / register / forgot-password screens.
-// Put this on a GameObject in your Login scene (the same scene as FirebaseManager,
-// or any scene loaded after it). Assign everything in the Inspector.
+// Drives three screens: Login, Sign Up and Forgot Password.
+// Put this on its own GameObject (e.g. "Auth") that is NOT inside any of the screens,
+// so it stays active while screens are switched on and off.
+// All buttons are hooked up here in code, so you don't need to set any OnClick events.
 public class AuthUI : MonoBehaviour
 {
-    [Header("Panels")]
-    [SerializeField] private GameObject loginPanel;
-    [SerializeField] private GameObject registerPanel;
-    [SerializeField] private GameObject forgotPanel;
-    [SerializeField] private GameObject loadingOverlay;   // optional spinner / dim panel
+    [Header("Screens (each is a Canvas or panel that gets switched on/off)")]
+    [SerializeField] private GameObject loginPanel;       // Login screen
+    [SerializeField] private GameObject registerPanel;    // Sign Up screen
+    [SerializeField] private GameObject forgotPanel;      // Forgot Password screen
+    [SerializeField] private GameObject loadingOverlay;   // optional
 
-    [Header("Login")]
+    [Header("Login screen")]
     [SerializeField] private TMP_InputField loginEmail;
     [SerializeField] private TMP_InputField loginPassword;
-    [SerializeField] private Button loginButton;
+    [SerializeField] private Button loginButton;             // "Login"
+    [SerializeField] private Button createAccountButton;     // "Create account" -> Sign Up screen
+    [SerializeField] private Button forgotPasswordButton;    // "Forgot Password" -> Forgot screen
 
-    [Header("Register")]
+    [Header("Sign Up screen")]
     [SerializeField] private TMP_InputField registerName;
     [SerializeField] private TMP_InputField registerEmail;
     [SerializeField] private TMP_InputField registerPassword;
-    [SerializeField] private TMP_InputField registerConfirm;
-    [SerializeField] private Button registerButton;
+    [SerializeField] private Button registerButton;          // "Sign Up"
+    [SerializeField] private Button haveAccountButton;       // "Sign In" -> Login screen
 
-    [Header("Forgot password")]
+    [Header("Forgot Password screen")]
     [SerializeField] private TMP_InputField forgotEmail;
-    [SerializeField] private Button forgotButton;
+    [SerializeField] private Button forgotButton;            // "Send reset link"
+    [SerializeField] private Button rememberPasswordButton;  // "Login" link -> Login screen
+    [SerializeField] private Button backToLoginButton;       // "Back to Login" -> Login screen
 
-    [Header("Shared")]
-    [SerializeField] private TMP_Text messageText;
-    [SerializeField] private Color errorColor = new Color(0.9f, 0.25f, 0.25f);
-    [SerializeField] private Color successColor = new Color(0.2f, 0.7f, 0.3f);
-    [Tooltip("Scene to load after a successful login. Must be in Build Settings.")]
+    [Header("Messages")]
+    [Tooltip("One text label per screen (each screen is hidden when another is shown, so each needs its own).")]
+    [SerializeField] private TMP_Text[] messageTexts;
+    [SerializeField] private Color errorColor = new Color(1f, 0.45f, 0.45f);
+    [SerializeField] private Color successColor = new Color(0.45f, 1f, 0.55f);
+
+    [Header("After login")]
+    [Tooltip("Scene to load after a successful login. Must be added in File > Build Settings.")]
     [SerializeField] private string nextSceneName = "MainMenu";
 
     private static readonly Regex EmailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
@@ -45,9 +54,15 @@ public class AuthUI : MonoBehaviour
 
     private async void Start()
     {
-        if (loginButton != null) loginButton.onClick.AddListener(OnLoginClicked);
-        if (registerButton != null) registerButton.onClick.AddListener(OnRegisterClicked);
-        if (forgotButton != null) forgotButton.onClick.AddListener(OnForgotClicked);
+        Hook(loginButton, OnLoginClicked);
+        Hook(registerButton, OnRegisterClicked);
+        Hook(forgotButton, OnForgotClicked);
+
+        Hook(createAccountButton, ShowRegister);
+        Hook(forgotPasswordButton, ShowForgot);
+        Hook(haveAccountButton, ShowLogin);
+        Hook(rememberPasswordButton, ShowLogin);
+        Hook(backToLoginButton, ShowLogin);
 
         ShowLogin();
 
@@ -66,24 +81,29 @@ public class AuthUI : MonoBehaviour
             GoToGame();
     }
 
-    // ---------- Panel switching (hook these to your "Sign up" / "Back" buttons) ----------
+    private static void Hook(Button button, UnityAction action)
+    {
+        if (button != null) button.onClick.AddListener(action);
+    }
 
-    public void ShowLogin()    { SetPanels(true, false, false); ShowMessage("", false); }
-    public void ShowRegister() { SetPanels(false, true, false); ShowMessage("", false); }
-    public void ShowForgot()   { SetPanels(false, false, true); ShowMessage("", false); }
+    // ---------- Screen switching ----------
 
-    private void SetPanels(bool login, bool register, bool forgot)
+    public void ShowLogin()    { SetScreens(true, false, false); ShowMessage("", false); }
+    public void ShowRegister() { SetScreens(false, true, false); ShowMessage("", false); }
+    public void ShowForgot()   { SetScreens(false, false, true); ShowMessage("", false); }
+
+    private void SetScreens(bool login, bool register, bool forgot)
     {
         if (loginPanel != null) loginPanel.SetActive(login);
         if (registerPanel != null) registerPanel.SetActive(register);
         if (forgotPanel != null) forgotPanel.SetActive(forgot);
     }
 
-    // Hook to a "Show password" Toggle (On Value Changed -> bool).
+    // Optional: hook to a "Show password" Toggle (On Value Changed -> bool).
     public void TogglePasswordVisibility(bool show)
     {
         var type = show ? TMP_InputField.ContentType.Standard : TMP_InputField.ContentType.Password;
-        foreach (var f in new[] { loginPassword, registerPassword, registerConfirm })
+        foreach (var f in new[] { loginPassword, registerPassword })
         {
             if (f == null) continue;
             f.contentType = type;
@@ -119,14 +139,14 @@ public class AuthUI : MonoBehaviour
 
     private async void OnRegisterClicked()
     {
+        Debug.Log("[AuthUI] Sign Up clicked");
         string displayName = registerName.text.Trim();
         string email = registerEmail.text.Trim();
         string password = registerPassword.text;
-        string confirm = registerConfirm.text;
 
         if (displayName.Length < MinNameLength || displayName.Length > MaxNameLength)
         {
-            ShowMessage($"Username must be {MinNameLength}-{MaxNameLength} characters.", true);
+            ShowMessage($"Player name must be {MinNameLength}-{MaxNameLength} characters.", true);
             return;
         }
         if (!EmailRegex.IsMatch(email))
@@ -137,11 +157,6 @@ public class AuthUI : MonoBehaviour
         if (password.Length < MinPasswordLength)
         {
             ShowMessage($"Password must be at least {MinPasswordLength} characters.", true);
-            return;
-        }
-        if (password != confirm)
-        {
-            ShowMessage("Passwords don't match.", true);
             return;
         }
 
@@ -178,9 +193,16 @@ public class AuthUI : MonoBehaviour
 
     private void ShowMessage(string text, bool isError)
     {
-        if (messageText == null) return;
-        messageText.text = text;
-        messageText.color = isError ? errorColor : successColor;
+        // Also log to the Console so you can see messages even without a label assigned.
+        if (!string.IsNullOrEmpty(text)) Debug.Log("[AuthUI] " + text);
+
+        if (messageTexts == null) return;
+        foreach (var label in messageTexts)
+        {
+            if (label == null) continue;
+            label.text = text;
+            label.color = isError ? errorColor : successColor;
+        }
     }
 
     // Disables buttons while a request is running so players can't double-tap.

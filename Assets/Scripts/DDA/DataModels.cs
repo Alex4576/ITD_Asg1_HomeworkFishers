@@ -1,11 +1,5 @@
-using UnityEngine;
 using System;
 using System.Collections.Generic;
-public class DataModels
-{
-    
-}
-
 
 // Plain data classes that mirror the Firebase Realtime Database structure.
 // JsonUtility needs public fields and [Serializable]; it cannot handle Dictionary,
@@ -73,4 +67,16 @@ public class BaitTransaction
     public string reason;               // e.g. "catch_fish", "early_submission"
     public int amount;
     public long at;
+}
+
+// The player's personal best for one species: users/{uid}/records/{speciesId}
+[Serializable]
+public class SpeciesRecord
+{
+    [NonSerialized] public string speciesId;   // the database key
+    public float maxWeightKg;                  // heaviest one ever caught
+    public string colorId;                     // colour of that fish
+    public string skinId;                      // skin of that fish
+    public long caughtAt;                      // when it was caught
+    public int timesCaught;                    // how many of this species so far
 }

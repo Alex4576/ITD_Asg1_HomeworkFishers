@@ -14,7 +14,7 @@ public class FirebaseManager : MonoBehaviour
 
     [Header("Copy this from the Realtime Database page in the Firebase console")]
     [SerializeField] private string databaseUrl =
-        "https://itd-exd-asg-1-default-rtdb.asia-southeast1.firebasedatabase.app";
+        "https://YOUR-PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app";
 
     private const int WelcomeBaits = 10;
 
@@ -258,6 +258,53 @@ public class FirebaseManager : MonoBehaviour
         return null;
     }
 
+    // ---------- Personal-best records ----------
+
+    // Saves the fish as the species' record if it's the heaviest so far, and counts the catch.
+    // Returns true if this fish is a new personal best.
+    private async Task<bool> UpdateRecord(FishInstance fish)
+    {
+        bool isNewBest = false;
+
+        await UserRef("records/" + fish.speciesId).RunTransaction(data =>
+        {
+            isNewBest = false;   // a transaction can run more than once, so reset every time
+
+            var rec = data.Value as Dictionary<string, object> ?? new Dictionary<string, object>();
+            double oldMax = rec.ContainsKey("maxWeightKg") ? Convert.ToDouble(rec["maxWeightKg"]) : 0.0;
+            long count = rec.ContainsKey("timesCaught") ? Convert.ToInt64(rec["timesCaught"]) : 0L;
+
+            rec["timesCaught"] = count + 1;
+
+            if (fish.weightKg > oldMax)
+            {
+                rec["maxWeightKg"] = Math.Round((double)fish.weightKg, 2);
+                rec["colorId"] = fish.colorId;
+                rec["skinId"] = fish.skinId;
+                rec["caughtAt"] = fish.caughtAt;
+                isNewBest = true;
+            }
+
+            data.Value = rec;
+            return TransactionResult.Success(data);
+        });
+
+        return isNewBest;
+    }
+
+    public async Task<Dictionary<string, SpeciesRecord>> GetRecords()
+    {
+        var snap = await UserRef("records").GetValueAsync();
+        var records = new Dictionary<string, SpeciesRecord>();
+        foreach (var child in snap.Children)
+        {
+            var rec = JsonUtility.FromJson<SpeciesRecord>(child.GetRawJsonValue());
+            rec.speciesId = child.Key;
+            records[child.Key] = rec;
+        }
+        return records;
+    }
+
     // ---------- Gameplay actions ----------
 
     public async Task<(bool ok, string message, FishInstance fish)> CatchFish(string speciesId)
@@ -271,7 +318,7 @@ public class FirebaseManager : MonoBehaviour
             if (wallet.baits < species.baitCost)
                 return (false, $"Not enough baits. Need {species.baitCost}, you have {wallet.baits}.", null);
 
-            float weight = UnityEngine.Random.Range(species.weightMinKg, species.weightMaxKg);
+            float weight = FishSize.RollWeight(species);   // biased so big fish are rarer
             var fish = new FishInstance
             {
                 speciesId = species.id,
@@ -289,8 +336,11 @@ public class FirebaseManager : MonoBehaviour
 
             await SpendBaits(species.baitCost, "catch_fish");
             await IncrementAsync(UserRef("stats/fishCaught"), 1);
+            bool isNewBest = await UpdateRecord(fish);
 
-            return (true, $"You caught a {fish.colorId} {fish.skinId} {species.name} ({fish.weightKg} kg)!", fish);
+            string message = $"You caught a {fish.colorId} {fish.skinId} {species.name} ({fish.weightKg} kg)!";
+            if (isNewBest) message += " New personal best!";
+            return (true, message, fish);
         }
         catch (Exception e)
         {
