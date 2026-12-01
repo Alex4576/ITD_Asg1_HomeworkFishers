@@ -18,12 +18,12 @@ MonoBehaviour:
     m_Storage: []
   m_Images:
   - m_SerializedGuid:
-      m_GuidLow: 5104963053090651177
-      m_GuidHigh: 10507393857100125863
+      m_GuidLow: 5608816585331756789
+      m_GuidHigh: 10542623555129669258
     m_SerializedTextureGuid:
-      m_GuidLow: 14435338794501682706
-      m_GuidHigh: 15263272045586724952
-    m_Size: {x: 0.23916967, y: 0.1}
+      m_GuidLow: 11584494994057022973
+      m_GuidHigh: 8979768781016098793
+    m_Size: {x: 0.1, y: 0.1}
     m_SpecifySize: 1
     m_Name: whale
     m_Texture: {fileID: 0}
