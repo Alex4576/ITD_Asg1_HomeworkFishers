@@ -1,4 +1,148 @@
 {
+  "catalog": {
+    "fishSpecies": {
+      "whale": {
+        "name": "Whale",
+        "rarity": "Common",
+        "baitCost": 1,
+        "weightMinKg": 400,
+        "weightMaxKg": 1500,
+        "colorIds": [
+          "blue",
+          "grey",
+          "white"
+        ],
+        "skinIds": [
+          "classic",
+          "pearl"
+        ],
+        "modelName": "WhaleModel",
+        "description": "A gentle giant that drifts in from the deep water.",
+        "comingSoon": false,
+        "order": 1
+      },
+      "shark": {
+        "name": "Shark",
+        "rarity": "Uncommon",
+        "baitCost": 2,
+        "weightMinKg": 80,
+        "weightMaxKg": 400,
+        "colorIds": [
+          "grey",
+          "steel",
+          "white"
+        ],
+        "skinIds": [
+          "classic",
+          "sunset"
+        ],
+        "modelName": "SharkModel",
+        "description": "Fast, silent and always circling the boat.",
+        "comingSoon": false,
+        "order": 2
+      },
+      "parrotfish": {
+        "name": "Parrotfish",
+        "rarity": "Uncommon",
+        "baitCost": 2,
+        "weightMinKg": 0.5,
+        "weightMaxKg": 3.2,
+        "colorIds": [
+          "teal",
+          "coral",
+          "lime"
+        ],
+        "skinIds": [
+          "classic",
+          "pearl"
+        ],
+        "modelName": "ParrotfishModel",
+        "description": "Bright and noisy, it crunches coral for breakfast.",
+        "comingSoon": true,
+        "order": 3
+      },
+      "mangrovejack": {
+        "name": "Mangrove Jack",
+        "rarity": "Uncommon",
+        "baitCost": 2,
+        "weightMinKg": 0.8,
+        "weightMaxKg": 5.5,
+        "colorIds": [
+          "crimson",
+          "rose",
+          "copper"
+        ],
+        "skinIds": [
+          "classic",
+          "sunset"
+        ],
+        "modelName": "MangroveJackModel",
+        "description": "Reddish and aggressive, it lurks under mangrove roots.",
+        "comingSoon": true,
+        "order": 4
+      },
+      "queenfish": {
+        "name": "Queenfish",
+        "rarity": "Rare",
+        "baitCost": 3,
+        "weightMinKg": 1.2,
+        "weightMaxKg": 9,
+        "colorIds": [
+          "indigo",
+          "steel",
+          "pewter"
+        ],
+        "skinIds": [
+          "classic",
+          "jade"
+        ],
+        "modelName": "QueenfishModel",
+        "description": "Long and fast, it leaps clear out of the water.",
+        "comingSoon": true,
+        "order": 5
+      },
+      "goldenDorado": {
+        "name": "Golden Dorado",
+        "rarity": "Rare",
+        "baitCost": 4,
+        "weightMinKg": 2,
+        "weightMaxKg": 12,
+        "colorIds": [
+          "gold",
+          "amber",
+          "brass"
+        ],
+        "skinIds": [
+          "sunset",
+          "pearl"
+        ],
+        "modelName": "GoldenDoradoModel",
+        "description": "A river predator with scales like beaten gold.",
+        "comingSoon": true,
+        "order": 6
+      },
+      "arowana": {
+        "name": "Asian Arowana",
+        "rarity": "Legendary",
+        "baitCost": 5,
+        "weightMinKg": 3,
+        "weightMaxKg": 15,
+        "colorIds": [
+          "gold",
+          "red",
+          "emerald"
+        ],
+        "skinIds": [
+          "pearl",
+          "jade"
+        ],
+        "modelName": "ArowanaModel",
+        "description": "The dragon fish. Said to bring luck to whoever lands one.",
+        "comingSoon": true,
+        "order": 7
+      }
+    }
+  },
   "users": {
     "edpzV38fCdPyolb8ara0RfNiyyC3": {
       "aquarium": {
@@ -8,7 +152,7 @@
         "createdAt": 1796024236474,
         "displayName": "Clint",
         "email": "clint@gmail.com",
-        "lastLoginAt": 1796123391272
+        "lastLoginAt": 1796144893411
       },
       "transactions": {
         "-P7fNjUVoQ2VEAaGpptR": {
@@ -23,87 +167,29 @@
         "totalEarned": 10,
         "totalSpent": 0
       }
-    }
-  },
-
-  "catalog": {
-    "fishSpecies": {
-      "grouper": {
-        "name": "Brown-Spotted Grouper",
-        "rarity": "Common",
-        "baitCost": 1,
-        "weightMinKg": 0.4,
-        "weightMaxKg": 2.5,
-        "colorIds": ["brown", "olive", "sand"],
-        "skinIds": ["classic", "sunset"],
-        "modelName": "GrouperModel",
-        "description": "A sturdy reef resident that hides between the rocks."
+    },
+    "f59LMhd1yegBLVa3bWImfjq10q22": {
+      "aquarium": {
+        "tier": 1
       },
-      "seabass": {
-        "name": "Barramundi",
-        "rarity": "Common",
-        "baitCost": 1,
-        "weightMinKg": 0.6,
-        "weightMaxKg": 4.0,
-        "colorIds": ["silver", "grey", "bronze"],
-        "skinIds": ["classic", "neon"],
-        "modelName": "SeabassModel",
-        "description": "Silver and quick, common along the jetty at dusk."
+      "profile": {
+        "createdAt": 1796151966339,
+        "displayName": "tom",
+        "email": "tom@gmail.com",
+        "lastLoginAt": 1796203190172
       },
-      "parrotfish": {
-        "name": "Parrotfish",
-        "rarity": "Uncommon",
-        "baitCost": 2,
-        "weightMinKg": 0.5,
-        "weightMaxKg": 3.2,
-        "colorIds": ["teal", "coral", "lime"],
-        "skinIds": ["classic", "pearl"],
-        "modelName": "ParrotfishModel",
-        "description": "Bright and noisy, it crunches coral for breakfast."
+      "transactions": {
+        "-P7mzzZknpPxIZKgoxTp": {
+          "amount": 10,
+          "at": 1796151966426,
+          "reason": "welcome_bonus",
+          "type": "earn"
+        }
       },
-      "mangrovejack": {
-        "name": "Mangrove Jack",
-        "rarity": "Uncommon",
-        "baitCost": 2,
-        "weightMinKg": 0.8,
-        "weightMaxKg": 5.5,
-        "colorIds": ["crimson", "rose", "copper"],
-        "skinIds": ["classic", "sunset"],
-        "modelName": "MangroveJackModel",
-        "description": "Reddish and aggressive, it lurks under mangrove roots."
-      },
-      "queenfish": {
-        "name": "Queenfish",
-        "rarity": "Rare",
-        "baitCost": 3,
-        "weightMinKg": 1.2,
-        "weightMaxKg": 9.0,
-        "colorIds": ["indigo", "steel", "pewter"],
-        "skinIds": ["classic", "jade"],
-        "modelName": "QueenfishModel",
-        "description": "Long and fast, it leaps clear out of the water."
-      },
-      "goldenDorado": {
-        "name": "Golden Dorado",
-        "rarity": "Rare",
-        "baitCost": 4,
-        "weightMinKg": 2.0,
-        "weightMaxKg": 12.0,
-        "colorIds": ["gold", "amber", "brass"],
-        "skinIds": ["sunset", "pearl"],
-        "modelName": "GoldenDoradoModel",
-        "description": "A river predator with scales like beaten gold."
-      },
-      "arowana": {
-        "name": "Asian Arowana",
-        "rarity": "Legendary",
-        "baitCost": 5,
-        "weightMinKg": 3.0,
-        "weightMaxKg": 15.0,
-        "colorIds": ["gold", "red", "emerald"],
-        "skinIds": ["pearl", "jade"],
-        "modelName": "ArowanaModel",
-        "description": "The dragon fish. Said to bring luck to whoever lands one."
+      "wallet": {
+        "baits": 10,
+        "totalEarned": 10,
+        "totalSpent": 0
       }
     }
   }

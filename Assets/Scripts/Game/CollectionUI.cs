@@ -4,10 +4,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Put this on the Collection page object.
-// Shows the fish as a paged grid (9 per page by default) and opens the focus page when a caught fish is tapped.
+// Shows the fish as a paged grid (9 per page by default) and opens the focus scene when a caught fish is tapped.
 public class CollectionUI : MonoBehaviour
 {
     [Header("Grid (the right-hand page of the book)")]
@@ -24,8 +25,10 @@ public class CollectionUI : MonoBehaviour
     [SerializeField] private TMP_Text pageText;
 
     [Header("Focus page")]
+    [Tooltip("Exact name of the focus scene (must be in Build Settings). Leave empty to use the detail panel below instead.")]
+    [SerializeField] private string focusSceneName = "Focus";
     [SerializeField] private FishDetailPanel detailPanel;
-    [Tooltip("Close the focus page whenever the Collection page is opened. Untick this if the focus page is the book's left page and should always be visible.")]
+    [Tooltip("Close the focus panel whenever the Collection page is opened. Only used when there is no focus scene.")]
     [SerializeField] private bool hideDetailOnOpen = true;
 
     [Header("Messages")]
@@ -169,6 +172,7 @@ public class CollectionUI : MonoBehaviour
     private void OnEntryClicked(FishSpecies s, SpeciesRecord record)
     {
         if (s == null) return;
+        Debug.Log($"[CollectionUI] Tapped {s.id}");
 
         if (s.comingSoon)
         {
@@ -184,6 +188,16 @@ public class CollectionUI : MonoBehaviour
         }
 
         SetStatus("");
+
+        // Separate focus scene: remember which fish was tapped, then switch scene.
+        if (!string.IsNullOrEmpty(focusSceneName))
+        {
+            FishFocusRequest.SpeciesId = s.id;
+            SceneManager.LoadScene(focusSceneName);
+            return;
+        }
+
+        // Fallback: show the panel inside this scene.
         if (detailPanel != null)
             detailPanel.Show(s, record, myFish.Where(f => f.speciesId == s.id).ToList());
     }
