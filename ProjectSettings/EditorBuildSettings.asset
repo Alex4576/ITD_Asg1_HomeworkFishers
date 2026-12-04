@@ -26,6 +26,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Focus.unity
     guid: 417d07a6a12566142926fb3d056fe82d
+  - enabled: 1
+    path: Assets/Scenes/ShopPopup.unity
+    guid: 6ca3b41e3ad70044996513fa66167a30
+  - enabled: 1
+    path: Assets/Scenes/ShopPopupFood.unity
+    guid: 7c3eca20b3d15e14db15174699852e09
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 0465d33c6aee55f44b0237db8b0e0259, type: 2}

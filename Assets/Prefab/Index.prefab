@@ -350,4 +350,5 @@ MonoBehaviour:
   icon: {fileID: 1759976119292904849}
   nameText: {fileID: 5912916143198938520}
   notFoundLabel: Not Found
+  comingSoonLabel: Coming Soon
   notFoundTint: {r: 0.12, g: 0.12, b: 0.12, a: 1}

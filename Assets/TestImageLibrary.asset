@@ -27,3 +27,13 @@ MonoBehaviour:
     m_SpecifySize: 1
     m_Name: whale
     m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5333738961946320597
+      m_GuidHigh: 413152505933927842
+    m_SerializedTextureGuid:
+      m_GuidLow: 17416776589404641355
+      m_GuidHigh: 1146685020227725353
+    m_Size: {x: 0.1, y: 0.1}
+    m_SpecifySize: 1
+    m_Name: fish
+    m_Texture: {fileID: 0}
