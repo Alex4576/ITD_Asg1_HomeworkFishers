@@ -2741,6 +2741,7 @@ GameObject:
   - component: {fileID: 4549807423669534086}
   - component: {fileID: 2236499571514887841}
   - component: {fileID: 6485999610838162755}
+  - component: {fileID: 4793406155720390987}
   m_Layer: 5
   m_Name: Success Canvas
   m_TagString: Untagged
@@ -2844,6 +2845,38 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &4793406155720390987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5973442086429750689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 429f757baafda4f44a1ed3ccc36aeb5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishDetailPanel
+  icon: {fileID: 0}
+  nameText: {fileID: 0}
+  rarityText: {fileID: 2538355354956268140}
+  descriptionText: {fileID: 0}
+  largestText: {fileID: 5396322701053409850}
+  largestDetailText: {fileID: 0}
+  sizeBar: {fileID: 0}
+  rangeText: {fileID: 2759299204409888880}
+  timesCaughtText: {fileID: 6681050242875597104}
+  colorsFoundText: {fileID: 0}
+  skinsFoundText: {fileID: 0}
+  baitCostText: {fileID: 0}
+  rarityPrefix: 
+  weightPrefix: 
+  rangePrefix: 
+  timesCaughtPrefix: 
+  colorsFoundPrefix: 
+  skinsFoundPrefix: 
+  baitCostPrefix: 
+  closeButton: {fileID: 0}
 --- !u!1 &5976755870833494500
 GameObject:
   m_ObjectHideFlags: 0
@@ -3170,6 +3203,7 @@ GameObject:
   - component: {fileID: 1870621679191382010}
   - component: {fileID: 2343472559357990978}
   - component: {fileID: 8418418538723640927}
+  - component: {fileID: 2139197756603409055}
   m_Layer: 0
   m_Name: fishingrod
   m_TagString: Untagged
@@ -3447,6 +3481,39 @@ MonoBehaviour:
   gameTime: 5
   targetTaps: 10
   audioSource: {fileID: 2343472559357990978}
+  fishingFlow: {fileID: 0}
+--- !u!114 &2139197756603409055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531076682309247685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 429f757baafda4f44a1ed3ccc36aeb5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishDetailPanel
+  icon: {fileID: 0}
+  nameText: {fileID: 0}
+  rarityText: {fileID: 0}
+  descriptionText: {fileID: 0}
+  largestText: {fileID: 0}
+  largestDetailText: {fileID: 0}
+  sizeBar: {fileID: 0}
+  rangeText: {fileID: 0}
+  timesCaughtText: {fileID: 0}
+  colorsFoundText: {fileID: 0}
+  skinsFoundText: {fileID: 0}
+  baitCostText: {fileID: 0}
+  rarityPrefix: 
+  weightPrefix: 
+  rangePrefix: 
+  timesCaughtPrefix: 
+  colorsFoundPrefix: 
+  skinsFoundPrefix: 
+  baitCostPrefix: 
+  closeButton: {fileID: 0}
 --- !u!1 &7066257120234016464
 GameObject:
   m_ObjectHideFlags: 0

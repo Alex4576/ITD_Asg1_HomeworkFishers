@@ -19,6 +19,10 @@ public class TapGame : MonoBehaviour
     [Header("Audio")]
     public AudioSource audioSource;
 
+    [Header("Database")]
+    [Tooltip("The FishingFlow object. When set, winning saves the catch to Firebase and shows the result page.")]
+    public FishingFlow fishingFlow;
+
     private float timeLeft;
     private int taps;
     private bool gameActive;
@@ -66,9 +70,10 @@ public class TapGame : MonoBehaviour
 
         Destroy(args.interactableObject.transform.gameObject, 0.2f);
     }
-    
+
     public void TapButton()
     {
+        Debug.Log($"[TapGame] Tap pressed (gameActive: {gameActive}, taps so far: {taps}/{targetTaps})");
         if(!gameActive)
             return;
 
@@ -103,13 +108,62 @@ public class TapGame : MonoBehaviour
     {
         gameActive = false;
         gamePanel.SetActive(false);
-        successPanel.SetActive(true);
+        // This rod is spawned from a prefab while the game runs, and a prefab can't hold a link to an
+        // object in the scene. So find FishingFlow now, and hand it THIS rod's result page.
+        if (fishingFlow == null)
+            fishingFlow = FindFirstObjectByType<FishingFlow>();
+        Debug.Log($"[TapGame] WinGame. Fishing Flow found: {fishingFlow != null}");
+
+        if (fishingFlow != null)
+        {
+            var panel = successPanel.GetComponentInChildren<FishDetailPanel>(true);
+            if (panel != null) fishingFlow.SetResultPanel(panel);
+            else Debug.LogWarning("[TapGame] No FishDetailPanel found on the Success Canvas.");
+
+            // Make sure this rod's pages open when the save finishes (or fails).
+            fishingFlow.onCaught.RemoveListener(ShowSuccessPanel);
+            fishingFlow.onCaught.AddListener(ShowSuccessPanel);
+            fishingFlow.onEscaped.RemoveListener(ShowFail);
+            fishingFlow.onEscaped.AddListener(ShowFail);
+
+            fishingFlow.MinigameWon();      // saves the catch, fills the result page, then calls ShowSuccessPanel
+        }
+        else
+        {
+            successPanel.SetActive(true);   // no database link: old behaviour
+        }
     }
 
     void LoseGame()
     {
         gameActive = false;
         gamePanel.SetActive(false);
+        failPanel.SetActive(true);
+    }
+
+    // Called by FishingFlow once the catch is saved.
+    public void ShowSuccessPanel()
+    {
+        Debug.Log("[TapGame] Showing the success page.");
+        gameActive = false;
+        gamePanel.SetActive(false);
+        failPanel.SetActive(false);
+        successPanel.SetActive(true);
+    }
+
+    private void OnDestroy()
+    {
+        if (fishingFlow == null) return;
+        fishingFlow.onCaught.RemoveListener(ShowSuccessPanel);
+        fishingFlow.onEscaped.RemoveListener(ShowFail);
+    }
+
+    // Used by FishingFlow's "On Escaped" event (e.g. the catch couldn't be saved).
+    public void ShowFail()
+    {
+        gameActive = false;
+        gamePanel.SetActive(false);
+        successPanel.SetActive(false);
         failPanel.SetActive(true);
     }
 }
