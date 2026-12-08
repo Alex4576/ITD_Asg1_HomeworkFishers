@@ -1725,6 +1725,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 831118689}
   m_CullTransparentMesh: 1
+--- !u!1 &864336127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 864336129}
+  - component: {fileID: 864336130}
+  m_Layer: 0
+  m_Name: BaitDisplay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &864336129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864336127}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 97.67347, y: 0, z: 1662.2129}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &864336130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864336127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d68fe7462515184c9ee890bae183f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInfoDisplay
+  nameText: {fileID: 1368186317}
+  idText: {fileID: 2014942369}
+  idPrefix: 'ID: '
+  idMaxLength: 28
+  fallbackName: Player
 --- !u!1 &1113452940
 GameObject:
   m_ObjectHideFlags: 0
@@ -3284,6 +3333,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a00e9aca7c081f94d8db7485de7922cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Navigation
+  loginSceneName: Login
 --- !u!4 &1632055510
 Transform:
   m_ObjectHideFlags: 0
@@ -4629,7 +4679,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -84.86699, w: 0}
+  m_margin: {x: 0, y: 0, z: -528.7863, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -5033,5 +5083,6 @@ SceneRoots:
   - {fileID: 762927741}
   - {fileID: 1335240043}
   - {fileID: 1276302441}
+  - {fileID: 864336129}
   - {fileID: 1632055510}
   - {fileID: 402783765}

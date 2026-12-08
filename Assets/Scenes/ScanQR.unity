@@ -1350,7 +1350,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Home
+          m_StringArgument: TaskClaimed
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &233666877
@@ -3491,6 +3491,7 @@ GameObject:
   m_Component:
   - component: {fileID: 864336129}
   - component: {fileID: 864336128}
+  - component: {fileID: 864336130}
   m_Layer: 0
   m_Name: BaitDisplay
   m_TagString: Untagged
@@ -3527,6 +3528,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &864336130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864336127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d68fe7462515184c9ee890bae183f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInfoDisplay
+  nameText: {fileID: 1368186317}
+  idText: {fileID: 2014942369}
+  idPrefix: 'ID: '
+  idMaxLength: 8
+  fallbackName: Player
 --- !u!1 &868178995
 GameObject:
   m_ObjectHideFlags: 0

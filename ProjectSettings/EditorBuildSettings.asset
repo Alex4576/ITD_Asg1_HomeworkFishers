@@ -35,6 +35,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ScanQR.unity
     guid: 42438c2101deceb4da014a2f59296227
+  - enabled: 1
+    path: Assets/Scenes/TaskClaimed.unity
+    guid: 93457b01e350e15439e04b5aeca6e5ce
+  - enabled: 1
+    path: Assets/Scenes/ARFocus.unity
+    guid: 18577345e199b6241a0071763a41463a
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 0465d33c6aee55f44b0237db8b0e0259, type: 2}
