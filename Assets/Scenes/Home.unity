@@ -3087,6 +3087,7 @@ GameObject:
   m_Component:
   - component: {fileID: 864336129}
   - component: {fileID: 864336128}
+  - component: {fileID: 864336130}
   m_Layer: 0
   m_Name: BaitDisplay
   m_TagString: Untagged
@@ -3123,6 +3124,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &864336130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864336127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d68fe7462515184c9ee890bae183f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInfoDisplay
+  nameText: {fileID: 1368186317}
+  idText: {fileID: 2014942369}
+  idPrefix: 'ID: '
+  idMaxLength: 28
+  fallbackName: Player
 --- !u!1 &868178995
 GameObject:
   m_ObjectHideFlags: 0
@@ -5360,6 +5378,7 @@ GameObject:
   - component: {fileID: 1398164742}
   - component: {fileID: 1398164741}
   - component: {fileID: 1398164740}
+  - component: {fileID: 1398164743}
   m_Layer: 5
   m_Name: Scan QR Button
   m_TagString: Untagged
@@ -5481,6 +5500,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1398164738}
   m_CullTransparentMesh: 1
+--- !u!114 &1398164743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398164738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dbbf29655ab844395fc5499719062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScanQrButton
+  mode: 0
+  messageText: {fileID: 0}
 --- !u!1 &1422268162
 GameObject:
   m_ObjectHideFlags: 0
@@ -5632,6 +5665,7 @@ GameObject:
   - component: {fileID: 1435427683}
   - component: {fileID: 1435427682}
   - component: {fileID: 1435427681}
+  - component: {fileID: 1435427684}
   m_Layer: 5
   m_Name: Scan QR Button
   m_TagString: Untagged
@@ -5753,6 +5787,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1435427679}
   m_CullTransparentMesh: 1
+--- !u!114 &1435427684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435427679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dbbf29655ab844395fc5499719062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScanQrButton
+  mode: 0
+  messageText: {fileID: 0}
 --- !u!1 &1442548610
 GameObject:
   m_ObjectHideFlags: 0
@@ -5840,6 +5888,7 @@ GameObject:
   - component: {fileID: 1448343089}
   - component: {fileID: 1448343088}
   - component: {fileID: 1448343087}
+  - component: {fileID: 1448343090}
   m_Layer: 5
   m_Name: Scan QR Button
   m_TagString: Untagged
@@ -5961,6 +6010,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1448343085}
   m_CullTransparentMesh: 1
+--- !u!114 &1448343090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1448343085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dbbf29655ab844395fc5499719062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScanQrButton
+  mode: 0
+  messageText: {fileID: 0}
 --- !u!1 &1461857736
 GameObject:
   m_ObjectHideFlags: 0
@@ -7394,6 +7457,7 @@ GameObject:
   - component: {fileID: 1801510054}
   - component: {fileID: 1801510053}
   - component: {fileID: 1801510052}
+  - component: {fileID: 1801510055}
   m_Layer: 5
   m_Name: Scan QR Button
   m_TagString: Untagged
@@ -7515,6 +7579,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1801510050}
   m_CullTransparentMesh: 1
+--- !u!114 &1801510055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801510050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dbbf29655ab844395fc5499719062b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScanQrButton
+  mode: 0
+  messageText: {fileID: 0}
 --- !u!1 &1806574459
 GameObject:
   m_ObjectHideFlags: 0
@@ -8875,7 +8953,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -84.86699, w: 0}
+  m_margin: {x: 0, y: 0, z: -538.08185, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

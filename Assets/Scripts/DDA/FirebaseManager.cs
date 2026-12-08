@@ -391,4 +391,44 @@ public class FirebaseManager : MonoBehaviour
             return (false, FriendlyDbError(e), 0);
         }
     }
+   // TEMPORARY: 1 bait per press so you can test fishing. Remove before submission.
+public async Task<(bool ok, string message)> GrantTestBait()
+{
+    try
+    {
+        await EnsureReady();
+        if (!IsLoggedIn) return (false, "Please log in first.");
+        await AddBaits(1, "test_scan");
+        return (true, "You earned 1 bait!");
+    }
+    catch (Exception e) { return (false, FriendlyDbError(e)); }
+}
+
+// Real version: each QR code works once per player.
+    public async Task<(bool ok, string message)> ClaimQrCode(string code)
+    {
+        try
+        {
+            await EnsureReady();
+            if (!IsLoggedIn) return (false, "Please log in first.");
+
+            code = (code ?? "").Trim();
+            if (code.Length == 0 || code.IndexOfAny(new[] { '.', '#', '$', '[', ']', '/' }) >= 0)
+                return (false, "That QR code isn't valid.");
+
+            var def = await root.Child("qrCodes").Child(code).GetValueAsync();
+            if (!def.Exists) return (false, "That QR code isn't valid.");
+
+            var claim = UserRef("claims/" + code);
+            if ((await claim.GetValueAsync()).Exists)
+                return (false, "You've already used this QR code.");
+
+            int baits = Convert.ToInt32(def.Child("baits").Value);
+            await claim.SetValueAsync(NowMs());
+            await AddBaits(baits, "qr_code");
+            return (true, $"You earned {baits} bait{(baits == 1 ? "" : "s")}!");
+        }
+        catch (Exception e) { return (false, FriendlyDbError(e)); }
+    }
+
 }
