@@ -1198,7 +1198,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Fish skin
+  m_text: Whale skin
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cfa57b95a03c0724694ca3b34e549b01, type: 2}
   m_sharedMaterial: {fileID: -3227970826415217981, guid: cfa57b95a03c0724694ca3b34e549b01, type: 2}
@@ -5248,7 +5248,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1458420003}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1632055509}
+        m_TargetAssemblyTypeName: Navigation, Assembly-CSharp
+        m_MethodName: ChangeScene
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: FishSkin
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1458420003
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -37,3 +37,13 @@ MonoBehaviour:
     m_SpecifySize: 1
     m_Name: fish
     m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5531548148625028157
+      m_GuidHigh: 8052241955817389703
+    m_SerializedTextureGuid:
+      m_GuidLow: 7170988288758091354
+      m_GuidHigh: 225506839306704107
+    m_Size: {x: 0.1, y: 0.1}
+    m_SpecifySize: 1
+    m_Name: skin
+    m_Texture: {fileID: 0}
