@@ -352,6 +352,105 @@ public class FirebaseManager : MonoBehaviour
         }
     }
 
+    // Spends baits if the player has enough. notEnough = true means they can't afford it.
+    public async Task<(bool ok, bool notEnough, string message)> TrySpendBaits(int amount, string reason)
+    {
+        try
+        {
+            await EnsureReady();
+            if (!IsLoggedIn) return (false, false, "Please log in first.");
+
+            var wallet = await GetWallet();
+            if (wallet.baits < amount)
+                return (false, true, $"Not enough baits. Need {amount}, you have {wallet.baits}.");
+
+            await SpendBaits(amount, reason);
+            return (true, false, $"Purchased! -{amount} bait{(amount == 1 ? "" : "s")}.");
+        }
+        catch (Exception e) { return (false, false, FriendlyDbError(e)); }
+    }
+
+    // Changes the logged-in player's password after checking their name and current password.
+    public async Task<(bool ok, string message)> ChangePassword(string name, string currentPassword, string newPassword)
+    {
+        await EnsureReady();
+        if (!IsLoggedIn) return (false, "Please log in first.");
+
+        // 1. The name must match the one on this account.
+        try
+        {
+            var profile = await GetMyProfile();
+            if (profile == null || !string.Equals(profile.displayName?.Trim(), name?.Trim(), StringComparison.OrdinalIgnoreCase))
+                return (false, "That name doesn't match this account.");
+        }
+        catch (Exception e) { return (false, FriendlyDbError(e)); }
+
+        // 2. The current password must be right (Firebase checks it).
+        var user = auth.CurrentUser;
+        try
+        {
+            var credential = EmailAuthProvider.GetCredential(user.Email, currentPassword);
+            await user.ReauthenticateAsync(credential);
+        }
+        catch (Exception e)
+        {
+            if (e.GetBaseException() is FirebaseException fe)
+            {
+                var code = (AuthError)fe.ErrorCode;
+                if (code == AuthError.TooManyRequests || code == AuthError.NetworkRequestFailed)
+                    return (false, FriendlyAuthError(e));
+            }
+            Debug.LogWarning(e);
+            return (false, "Your current password is incorrect.");
+        }
+
+        // 3. Set the new password.
+        try
+        {
+            await user.UpdatePasswordAsync(newPassword);
+            return (true, "Password updated!");
+        }
+        catch (Exception e) { return (false, FriendlyAuthError(e)); }
+    }
+
+    // Works from the login screen (not logged in) or when already logged in.
+    public async Task<(bool ok, string message)> ChangePasswordWithEmail(string email, string name, string currentPassword, string newPassword)
+    {
+        await EnsureReady();
+        bool wasLoggedIn = IsLoggedIn;
+
+        if (!wasLoggedIn)
+        {
+            // Signing in also proves the current password is right.
+            try { await auth.SignInWithEmailAndPasswordAsync(email, currentPassword); }
+            catch (Exception e)
+            {
+                if (e.GetBaseException() is FirebaseException fe)
+                {
+                    var code = (AuthError)fe.ErrorCode;
+                    if (code == AuthError.TooManyRequests || code == AuthError.NetworkRequestFailed || code == AuthError.InvalidEmail)
+                        return (false, FriendlyAuthError(e));
+                }
+                Debug.LogWarning(e);
+                return (false, "Email or current password is incorrect.");
+            }
+        }
+        else if (!string.IsNullOrEmpty(email) &&
+                !string.Equals(auth.CurrentUser.Email, email, StringComparison.OrdinalIgnoreCase))
+        {
+            return (false, "That email doesn't match the account you're logged in to.");
+        }
+
+        var result = await ChangePassword(name, currentPassword, newPassword);
+
+        if (!wasLoggedIn)
+        {
+            auth.SignOut();   // they came from the login screen, so they log in again with the new password
+            if (result.ok) return (true, "Password updated! Please log in with your new password.");
+        }
+        return result;
+    }
+
     // Reward = 1 bait per full hour early, capped by the assignment's maxBaits.
     public async Task<(bool ok, string message, int baits)> SubmitAssignment(string assignmentId)
     {

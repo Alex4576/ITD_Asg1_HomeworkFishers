@@ -33,6 +33,9 @@ EditorBuildSettings:
     path: Assets/Scenes/ShopPopupFood.unity
     guid: 7c3eca20b3d15e14db15174699852e09
   - enabled: 1
+    path: Assets/Scenes/InsufficientBait.unity
+    guid: 74b9224e954a4334ca9d7ffb0ffcef54
+  - enabled: 1
     path: Assets/Scenes/ScanQR.unity
     guid: 42438c2101deceb4da014a2f59296227
   - enabled: 1

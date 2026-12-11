@@ -37,6 +37,12 @@ public class AuthUI : MonoBehaviour
     [SerializeField] private Button rememberPasswordButton;  // "Login" link -> Login screen
     [SerializeField] private Button backToLoginButton;       // "Back to Login" -> Login screen
 
+    [Header("Update Password screen")]
+    [SerializeField] private GameObject changePasswordPanel;
+    [SerializeField] private Button updatePasswordLinkButton;    // a link on the Forgot screen that opens this screen
+    [SerializeField] private Button changeCreateAccountButton;   // "Create account" link on this screen
+    [SerializeField] private Button changeBackToLoginButton; 
+
     [Header("Messages")]
     [Tooltip("One text label per screen (each screen is hidden when another is shown, so each needs its own).")]
     [SerializeField] private TMP_Text[] messageTexts;
@@ -60,9 +66,13 @@ public class AuthUI : MonoBehaviour
 
         Hook(createAccountButton, ShowRegister);
         Hook(forgotPasswordButton, ShowForgot);
+        
         Hook(haveAccountButton, ShowLogin);
         Hook(rememberPasswordButton, ShowLogin);
         Hook(backToLoginButton, ShowLogin);
+        Hook(updatePasswordLinkButton, ShowChangePassword);
+        Hook(changeCreateAccountButton, ShowRegister);
+        Hook(changeBackToLoginButton, ShowLogin);
 
         ShowLogin();
 
@@ -92,12 +102,14 @@ public class AuthUI : MonoBehaviour
     public void ShowRegister() { SetScreens(false, true, false); ShowMessage("", false); }
     public void ShowForgot()   { SetScreens(false, false, true); ShowMessage("", false); }
 
-    private void SetScreens(bool login, bool register, bool forgot)
+    public void ShowChangePassword() { SetScreens(false, false, false, true); ShowMessage("", false); }
+        private void SetScreens(bool login, bool register, bool forgot, bool change = false)
     {
         if (loginPanel != null) loginPanel.SetActive(login);
         if (registerPanel != null) registerPanel.SetActive(register);
         if (forgotPanel != null) forgotPanel.SetActive(forgot);
-    }
+        if (changePasswordPanel != null) changePasswordPanel.SetActive(change);
+    }   
 
     // Optional: hook to a "Show password" Toggle (On Value Changed -> bool).
     public void TogglePasswordVisibility(bool show)
