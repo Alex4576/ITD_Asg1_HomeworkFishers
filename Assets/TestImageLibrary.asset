@@ -21,8 +21,8 @@ MonoBehaviour:
       m_GuidLow: 5608816585331756789
       m_GuidHigh: 10542623555129669258
     m_SerializedTextureGuid:
-      m_GuidLow: 11584494994057022973
-      m_GuidHigh: 8979768781016098793
+      m_GuidLow: 13187910670135688711
+      m_GuidHigh: 4884616243327891513
     m_Size: {x: 0.1, y: 0.1}
     m_SpecifySize: 1
     m_Name: whale
@@ -31,8 +31,8 @@ MonoBehaviour:
       m_GuidLow: 5333738961946320597
       m_GuidHigh: 413152505933927842
     m_SerializedTextureGuid:
-      m_GuidLow: 17416776589404641355
-      m_GuidHigh: 1146685020227725353
+      m_GuidLow: 2563953527166733479
+      m_GuidHigh: 1210704489433814265
     m_Size: {x: 0.1, y: 0.1}
     m_SpecifySize: 1
     m_Name: fish
@@ -41,8 +41,8 @@ MonoBehaviour:
       m_GuidLow: 5531548148625028157
       m_GuidHigh: 8052241955817389703
     m_SerializedTextureGuid:
-      m_GuidLow: 7170988288758091354
-      m_GuidHigh: 225506839306704107
+      m_GuidLow: 14462215042994970705
+      m_GuidHigh: 6868516334487844282
     m_Size: {x: 0.1, y: 0.1}
     m_SpecifySize: 1
     m_Name: skin
