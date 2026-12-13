@@ -18,6 +18,7 @@ public class PlayerInfoDisplay : MonoBehaviour
     private async void OnEnable()
     {
         await Refresh();
+        _ = FirebaseManager.Instance.SyncMyPublicData();
     }
 
     public async Task Refresh()

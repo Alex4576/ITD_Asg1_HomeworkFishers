@@ -14,7 +14,7 @@ public class FirebaseManager : MonoBehaviour
 
     [Header("Copy this from the Realtime Database page in the Firebase console")]
     [SerializeField] private string databaseUrl =
-        "https://itd-exd-asz-1-default-rtdb.asia-southeast1.firebasedatabase.app";
+        "https://itd-exd-asg-1-default-rtdb.asia-southeast1.firebasedatabase.app";
 
     private const int WelcomeBaits = 10;
 
@@ -341,6 +341,7 @@ public class FirebaseManager : MonoBehaviour
             await SpendBaits(species.baitCost, "catch_fish");
             await IncrementAsync(UserRef("stats/fishCaught"), 1);
             bool isNewBest = await UpdateRecord(fish);
+            if (isNewBest) await SyncMyPublicData(true);
 
             string message = $"You caught a {fish.colorId} {fish.skinId} {species.name} ({fish.weightKg} kg)!";
             if (isNewBest) message += " New personal best!";
@@ -528,6 +529,37 @@ public async Task<(bool ok, string message)> GrantTestBait()
             return (true, $"You earned {baits} bait{(baits == 1 ? "" : "s")}!");
         }
         catch (Exception e) { return (false, FriendlyDbError(e)); }
+    }
+    private string _syncedUid;
+    public async Task SyncMyPublicData(bool force = false)
+    {
+        if (!force && _syncedUid == Uid) return;
+        _syncedUid = Uid;
+        Debug.Log("[Sync] starting for " + Uid);
+        try {
+            var profile = await GetMyProfile();
+            string name = profile?.displayName ?? "Player";
+            Debug.Log("[Sync] 1 got name: " + name);
+
+            await root.Child("players").Child(Uid).Child("displayName").SetValueAsync(name);
+            Debug.Log("[Sync] 2 wrote players");
+
+            var snap = await root.Child("users").Child(Uid).Child("records").GetValueAsync();
+            Debug.Log("[Sync] 3 read records: " + snap.ChildrenCount);
+
+            foreach (var rec in snap.Children) {
+                if (!rec.HasChild("maxWeightKg")) continue;
+                var entry = new Dictionary<string, object> {
+                    {"displayName", name},
+                    {"maxWeightKg", Convert.ToDouble(rec.Child("maxWeightKg").Value)},
+                    {"colorId", rec.Child("colorId").Value ?? ""},
+                    {"skinId", rec.Child("skinId").Value ?? ""},
+                    {"caughtAt", rec.Child("caughtAt").Value ?? 0} };
+                await root.Child("leaderboard").Child(rec.Key).Child(Uid).SetValueAsync(entry);
+                Debug.Log("[Sync] 4 wrote leaderboard/" + rec.Key);
+            }
+            Debug.Log("[Sync] finished");
+        } catch (Exception e) { Debug.LogError("[Sync] FAILED: " + e); }
     }
 
 }
